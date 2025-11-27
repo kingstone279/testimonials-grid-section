@@ -1,0 +1,55 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  margin: 0;
+  background: #f0f0f0;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas: 
+    "test1 test1 test2 test3"
+    "test4 test5 test5 test3";
+  gap: 1em;
+  max-width: 1200px;
+}
+
+@media (max-width: 700px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "test1" 
+      "test2" 
+      "test3" 
+      "test4" 
+      "test5";
+    gap: 1em;
+  }
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+.profile img {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+
+.test {
+  border-radius: 8px;
+  padding: 1.5em;
+  color: white;
+}
+
+#Testimonial1 { grid-area: test1; background: hsl(263, 55%, 52%); }
+#Testimonial2 { grid-area: test2; background: hsl(217, 19%, 35%); }
+#Testimonial3 { grid-area: test3; background: hsl(219, 29%, 14%); }
+#Testimonial4 { grid-area: test4; background: white; color: black; }
+#Testimonial5 { grid-area: test5; background: hsl(0, 0%, 100%); color: black; }
